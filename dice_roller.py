@@ -1,16 +1,8 @@
-import random
+import pandas as pd
+from sklearn.preprocessing import OrdinalEncoder, OneHotEncoder
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.model_selection import train_test_split
 
-def cast_die():
-    die_roll = random.randint(1, 6)
-    return f"You rolled a {die_roll}!"
-
-while True:
-    dice_roll = input("Roll the dice? (y/n): ")
-
-    if dice_roll.lower() == 'y' or dice_roll.lower() == 'yes':
-        print(cast_die())
-    elif dice_roll.lower() == 'n' or dice_roll.lower() == 'no':
-        print("Okay, maybe next time!")
-        break
-    else :
-        print("Invalid input. Please enter 'y' or 'n'.")
+data = pd.read_csv("employees.csv")
